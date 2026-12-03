@@ -8,3 +8,4 @@ Desktop.ini
 #   python ../ncpsky-panel/ota/tools/split_github_blob.py join <file>.parts.json
 ota/ncpsky-dtmax/packages/platform-plat-2026.11.29.1.tar.gz
 ota/ncpsky-dtmax/packages/platform-plat-2026.11.29.2.tar.gz
+ota/ncpsky-dtmax/packages/platform-plat-2026.11.24.4.tar.gz

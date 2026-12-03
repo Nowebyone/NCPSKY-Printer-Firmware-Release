@@ -1,0 +1,23 @@
+{
+  "schema": "ncpsky.github_blob_parts/v1",
+  "original": "platform-plat-2026.11.24.4.tar.gz",
+  "sha256": "fc74f59d95dbc7807484b7c88068aab6035eada7d29fb6a5f25500b94c90a4a4",
+  "size": 181000982,
+  "part_size": 94371840,
+  "part_mib": 90.0,
+  "parts": [
+    {
+      "name": "platform-plat-2026.11.24.4.tar.gz.part01",
+      "index": 1,
+      "size": 94371840,
+      "sha256": "e28371532a404fadeb7ac38f047b37bc4ef086ab07a3b9aa9de03e031c3c6b49"
+    },
+    {
+      "name": "platform-plat-2026.11.24.4.tar.gz.part02",
+      "index": 2,
+      "size": 86629142,
+      "sha256": "b1d32dc3c671d2ef8d1553004926d8ab0ca5da426a15155772430e5e760df151"
+    }
+  ],
+  "notes": "GitHub storage only. Join before use: python ncpsky-panel/ota/tools/split_github_blob.py join <this.json>"
+}
