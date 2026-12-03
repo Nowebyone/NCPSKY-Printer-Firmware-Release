@@ -2,3 +2,9 @@ Thumbs.db
 Desktop.ini
 .DS_Store
 *.tmp
+
+# Full blobs stored as GitHub volume parts (.partNN + .parts.json).
+# Join before use:
+#   python ../ncpsky-panel/ota/tools/split_github_blob.py join <file>.parts.json
+ota/ncpsky-dtmax/packages/platform-plat-2026.11.29.1.tar.gz
+ota/ncpsky-dtmax/packages/platform-plat-2026.11.29.2.tar.gz

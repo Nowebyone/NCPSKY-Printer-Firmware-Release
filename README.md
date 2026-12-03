@@ -37,3 +37,16 @@ catalogs/
 
 Raw 例：  
 `https://raw.githubusercontent.com/Nowebyone/NCPSKY-Printer-Firmware-Release/main/ota/ncpsky-dtmax/channels/dev.json`
+
+## GitHub 100 MiB
+
+通道里的包必须是 **单个 &lt;100 MiB** 文件。历史超大包用分卷入库：
+
+- `packages/<name>.part01` … + `<name>.parts.json`
+- 整包在 `.gitignore`，需要时：
+
+```powershell
+python ..\ncpsky-panel\ota\tools\split_github_blob.py join ota\ncpsky-dtmax\packages\<name>.parts.json
+```
+
+分卷**不是** OTA 下载格式；机上不要指向 `.part*`。
