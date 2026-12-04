@@ -9,3 +9,10 @@ Desktop.ini
 ota/ncpsky-dtmax/packages/platform-plat-2026.11.29.1.tar.gz
 ota/ncpsky-dtmax/packages/platform-plat-2026.11.29.2.tar.gz
 ota/ncpsky-dtmax/packages/platform-plat-2026.11.24.4.tar.gz
+
+# GitHub 100MiB: keep platform as .part* only
+ota/ncpsky-dtmax/packages/platform-*.tar.gz
+!ota/ncpsky-dtmax/packages/platform-*.tar.gz.part*
+!ota/ncpsky-dtmax/packages/platform-*.tar.gz.parts.json
+!ota/ncpsky-dtmax/packages/platform-*.tar.gz.sha256
+
