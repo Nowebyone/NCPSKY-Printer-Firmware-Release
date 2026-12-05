@@ -2,9 +2,9 @@
   "product": "NCPSKY ▲ DTMax",
   "firmware_target": "FLSun T1 Max",
   "channel": "stable",
-  "published_at": "2026-12-05T16:47:36Z",
+  "published_at": "2026-12-05T17:15:13Z",
   "min_panel": "0.7.0",
-  "notes": "Coast-aware median-filtered PID + hardened PID_CALIBRATE (fast heat-up, <1C overshoot, spike-free steady state; stack 2026.12.06.2 / panel 0.7.36). Includes 2026.12.06.1 accel & filament debounce fixes.",
+  "notes": "Coast-aware median-filtered PID + hardened PID_CALIBRATE (fast heat-up, <1C overshoot, spike-free steady state; stack 2026.12.06.2 / panel 0.7.36). Includes 2026.12.06.1 accel & filament debounce fixes. + Panel 0.7.37: fix VLESS/VMess/Trojan transport (ws/grpc/httpupgrade) in sing-box outbound.",
   "packages": [
     {
       "id": "system-sys-2026.11.24.3",
@@ -35,17 +35,17 @@
       "printer_cfg_merge": true
     },
     {
-      "id": "panel-0.7.36",
+      "id": "panel-0.7.37",
       "kind": "panel",
-      "version": "0.7.36",
-      "url": "packages/panel-0.7.36.zip",
-      "sha256": "5454fb59bd1c1258a38b7ba4faead3ca7147c333c3d9a5e802deb61e5efc0fcd",
-      "size": 2381415,
+      "version": "0.7.37",
+      "url": "packages/panel-0.7.37.zip",
+      "sha256": "d7a9bd6d668638cb0b708f29fe8bb1cce709f0b819c305bacd908aa0b7d33704",
+      "size": 2381782,
       "min_free_mb": 80,
       "requires_idle": true,
       "auto": true,
       "restart": "panel",
-      "notes": "Fix print accel forced to 3000 (respect slicer M204/SET_VELOCITY_LIMIT up to [printer] max_accel) + 1s non-blocking filament runout debounce so sensor bounce never parks/stalls mid-print (panel 0.7.36 / stack 2026.12.06.1). Platform unchanged — omitted from channel (GitHub 100MiB).",
+      "notes": "Fix VLESS/VMess/Trojan transport (ws/grpc/httpupgrade) in sing-box outbound (panel 0.7.37)",
       "persistent_globs": [
         "settings.json",
         "ota/config.json",
@@ -69,5 +69,5 @@
       "notes": "Fix print accel forced to 3000 (respect slicer M204/SET_VELOCITY_LIMIT up to [printer] max_accel) + 1s non-blocking filament runout debounce so sensor bounce never parks/stalls mid-print (panel 0.7.36 / stack 2026.12.06.1). Platform unchanged — omitted from channel (GitHub 100MiB)."
     }
   ],
-  "version": "0.7.36"
+  "version": "0.7.37"
 }
