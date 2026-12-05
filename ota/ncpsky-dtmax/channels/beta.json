@@ -2,9 +2,9 @@
   "product": "NCPSKY ▲ DTMax",
   "firmware_target": "FLSun T1 Max",
   "channel": "beta",
-  "published_at": "2026-12-05T17:15:13Z",
+  "published_at": "2026-12-05T18:02:56Z",
   "min_panel": "0.7.0",
-  "notes": "Coast-aware median-filtered PID + hardened PID_CALIBRATE (fast heat-up, <1C overshoot, spike-free steady state; stack 2026.12.06.2 / panel 0.7.36). Includes 2026.12.06.1 accel & filament debounce fixes. + Panel 0.7.37: fix VLESS/VMess/Trojan transport (ws/grpc/httpupgrade) in sing-box outbound.",
+  "notes": "Fix [delta_calibrate] radius 168->130 and _NCPSKY_EDGE_PRELOAD 150->125 so probing stays strictly inside 150 mm bed (stack 2026.12.06.3 / panel 0.7.36). Includes Coast-PID + spike-hardened PID_CALIBRATE.",
   "packages": [
     {
       "id": "system-sys-2026.11.24.3",
@@ -20,17 +20,17 @@
       "notes": "Fix print accel forced to 3000 (respect slicer M204/SET_VELOCITY_LIMIT up to [printer] max_accel) + 1s non-blocking filament runout debounce so sensor bounce never parks/stalls mid-print (panel 0.7.36 / stack 2026.12.06.1). Platform unchanged — omitted from channel (GitHub 100MiB)."
     },
     {
-      "id": "stack-2026.12.06.2",
+      "id": "stack-2026.12.06.3",
       "kind": "stack",
-      "version": "2026.12.06.2",
-      "url": "packages/stack-2026.12.06.2.zip",
-      "sha256": "4bc8aa0871d24177c69324760a31e3e1a3fe6e49e12d2aa0c5063033f070d3e5",
-      "size": 6124708,
+      "version": "2026.12.06.3",
+      "url": "packages/stack-2026.12.06.3.zip",
+      "sha256": "382e84c9172ed5d51a1438f109d73f358845111e30ffacc2ee17d94d35a566ba",
+      "size": 6124687,
       "min_free_mb": 400,
       "requires_idle": true,
       "auto": true,
       "restart": "klipper",
-      "notes": "Coast-aware median-filtered PID + hardened PID_CALIBRATE (fast heat-up, <1C overshoot, spike-free steady state; stack 2026.12.06.2 / panel 0.7.36). Includes 2026.12.06.1 accel & filament debounce fixes.",
+      "notes": "Fix [delta_calibrate] radius 168->130 and _NCPSKY_EDGE_PRELOAD 150->125 so probing stays strictly inside 150 mm bed (stack 2026.12.06.3 / panel 0.7.36). Includes Coast-PID + spike-hardened PID_CALIBRATE.",
       "printer_cfg_replace": false,
       "printer_cfg_merge": true
     },
