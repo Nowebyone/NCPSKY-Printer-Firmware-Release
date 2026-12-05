@@ -2,50 +2,50 @@
   "product": "NCPSKY ▲ DTMax",
   "firmware_target": "FLSun T1 Max",
   "channel": "stable",
-  "published_at": "2026-12-05T13:31:40Z",
+  "published_at": "2026-12-05T13:39:00Z",
   "min_panel": "0.7.0",
-  "notes": "Hotfix: only preempt heat/probe waits on explicit CANCEL_PRINT/M108 (fix bed temp change falsely cancelling print), fix PLR KeyError('enabled'), allow M109/M190 while printing, keep extruder TMC current lock and fallback heater PID (panel 0.7.34 / stack 2026.12.05.5). Platform unchanged — omitted from channel (GitHub 100MiB).",
+  "notes": "Fix BedJogPad Move out of range near delta top cone (auto drop Z to 215mm before XY move) + single-script moveAxis/moveToXY; includes stack 2026.12.05.5 hotfixes (panel 0.7.35 / stack 2026.12.05.5). Platform unchanged — omitted from channel (GitHub 100MiB).",
   "packages": [
     {
       "id": "system-sys-2026.11.24.3",
       "kind": "system",
       "version": "sys-2026.11.24.3",
       "url": "packages/system-sys-2026.11.24.3.tar.gz",
-      "sha256": "2b4ade7c83941cd3f15c9407785c70cd92b5fc001f47264eced7746cda4d4910",
+      "sha256": "f335b829dd0accf6ba964ccca7b3e3930e22089aa032966df49a1dcc650be6d4",
       "size": 410,
       "min_free_mb": 300,
       "requires_idle": true,
       "auto": true,
       "restart": "reboot",
-      "notes": "Hotfix: only preempt heat/probe waits on explicit CANCEL_PRINT/M108 (fix bed temp change falsely cancelling print), fix PLR KeyError('enabled'), allow M109/M190 while printing, keep extruder TMC current lock and fallback heater PID (panel 0.7.34 / stack 2026.12.05.5). Platform unchanged — omitted from channel (GitHub 100MiB)."
+      "notes": "Fix BedJogPad Move out of range near delta top cone (auto drop Z to 215mm before XY move) + single-script moveAxis/moveToXY; includes stack 2026.12.05.5 hotfixes (panel 0.7.35 / stack 2026.12.05.5). Platform unchanged — omitted from channel (GitHub 100MiB)."
     },
     {
       "id": "stack-2026.12.05.5",
       "kind": "stack",
       "version": "2026.12.05.5",
       "url": "packages/stack-2026.12.05.5.zip",
-      "sha256": "0ce512aca4aa818e98cf61e8b45396092d20a2153d0c97313daa0d5c9c9003a8",
-      "size": 6129503,
+      "sha256": "078b0816d6a361200b97aac0e4206aa907e0d0b95073302c0b3462ccdc27be48",
+      "size": 6129504,
       "min_free_mb": 400,
       "requires_idle": true,
       "auto": true,
       "restart": "klipper",
-      "notes": "Hotfix: only preempt heat/probe waits on explicit CANCEL_PRINT/M108 (fix bed temp change falsely cancelling print), fix PLR KeyError('enabled'), allow M109/M190 while printing, keep extruder TMC current lock and fallback heater PID (panel 0.7.34 / stack 2026.12.05.5). Platform unchanged — omitted from channel (GitHub 100MiB).",
+      "notes": "Fix BedJogPad Move out of range near delta top cone (auto drop Z to 215mm before XY move) + single-script moveAxis/moveToXY; includes stack 2026.12.05.5 hotfixes (panel 0.7.35 / stack 2026.12.05.5). Platform unchanged — omitted from channel (GitHub 100MiB).",
       "printer_cfg_replace": false,
       "printer_cfg_merge": true
     },
     {
-      "id": "panel-0.7.34",
+      "id": "panel-0.7.35",
       "kind": "panel",
-      "version": "0.7.34",
-      "url": "packages/panel-0.7.34.zip",
-      "sha256": "a2e23302573f54ce1c25eecda3ff6e109d0948b968b7b03e992641864a7ae28c",
-      "size": 2380826,
+      "version": "0.7.35",
+      "url": "packages/panel-0.7.35.zip",
+      "sha256": "29e45979ab728e0394b5da7020de719727496bdfee3414e065fd95a077c32f40",
+      "size": 2381027,
       "min_free_mb": 80,
       "requires_idle": true,
       "auto": true,
       "restart": "panel",
-      "notes": "Hotfix: only preempt heat/probe waits on explicit CANCEL_PRINT/M108 (fix bed temp change falsely cancelling print), fix PLR KeyError('enabled'), allow M109/M190 while printing, keep extruder TMC current lock and fallback heater PID (panel 0.7.34 / stack 2026.12.05.5). Platform unchanged — omitted from channel (GitHub 100MiB).",
+      "notes": "Fix BedJogPad Move out of range near delta top cone (auto drop Z to 215mm before XY move) + single-script moveAxis/moveToXY; includes stack 2026.12.05.5 hotfixes (panel 0.7.35 / stack 2026.12.05.5). Platform unchanged — omitted from channel (GitHub 100MiB).",
       "persistent_globs": [
         "settings.json",
         "ota/config.json",
@@ -60,14 +60,14 @@
       "kind": "mcu",
       "version": "mcu-20261128r",
       "url": "packages/mcu-20261128r.tar.gz",
-      "sha256": "c103b0c6414d46e65846a40b4db136f501fb12d77f750fd677453ba86d3c4eeb",
+      "sha256": "0dbe9078456b6142870c23f54d66353312c8a331014d6ca671e0c83adbf9c227",
       "size": 30945,
       "min_free_mb": 20,
       "requires_idle": true,
       "auto": false,
       "restart": "mcu_flash",
-      "notes": "Hotfix: only preempt heat/probe waits on explicit CANCEL_PRINT/M108 (fix bed temp change falsely cancelling print), fix PLR KeyError('enabled'), allow M109/M190 while printing, keep extruder TMC current lock and fallback heater PID (panel 0.7.34 / stack 2026.12.05.5). Platform unchanged — omitted from channel (GitHub 100MiB)."
+      "notes": "Fix BedJogPad Move out of range near delta top cone (auto drop Z to 215mm before XY move) + single-script moveAxis/moveToXY; includes stack 2026.12.05.5 hotfixes (panel 0.7.35 / stack 2026.12.05.5). Platform unchanged — omitted from channel (GitHub 100MiB)."
     }
   ],
-  "version": "0.7.34"
+  "version": "0.7.35"
 }
