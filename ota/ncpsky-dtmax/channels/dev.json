@@ -17,17 +17,17 @@
       "notes": "Fix print accel forced to 3000 (respect slicer M204/SET_VELOCITY_LIMIT up to [printer] max_accel) + 1s non-blocking filament runout debounce so sensor bounce never parks/stalls mid-print (panel 0.7.36 / stack 2026.12.06.1). Platform unchanged — omitted from channel (GitHub 100MiB)."
     },
     {
-      "id": "stack-2026.12.06.4",
+      "id": "stack-2026.12.12.1",
       "kind": "stack",
-      "version": "2026.12.06.4",
-      "url": "packages/stack-2026.12.06.4.zip",
-      "sha256": "ca805e15715186eaf705c635af794edec75eb1752516bb7e0f39d4e9c6913d5c",
-      "size": 6124866,
+      "version": "2026.12.12.1",
+      "url": "packages/stack-2026.12.12.1.zip",
+      "sha256": "549cf0308f38b52b268a4e4e776ab5003cfe37cd83ee1bddeccce957ae50331e",
+      "size": 6067802,
       "min_free_mb": 400,
       "requires_idle": true,
       "auto": true,
       "restart": "klipper",
-      "notes": "Fix PROBE_HEIGHT wiping saved user Z-offset (preserve save_variables gcode_offsets.z idempotently; stack 2026.12.06.4 / panel 0.7.36). Includes delta_calibrate radius 130 and Coast-PID fixes.",
+      "notes": "Ultrasonic SpreadCycle (toff=3, tbl=1, tpfd=0) at safe 2.0/1.0 A + 32 ustep towers (zero skip at 500 mm/s @ 20000 mm/s^2), fix G28 pwm_reg=1 lockup and NCPSKY_CALIBRATE_TILT post-calibrate homing (stack 2026.12.12.1 / firmware 0.7.38).",
       "printer_cfg_replace": false,
       "printer_cfg_merge": true
     },
@@ -66,8 +66,8 @@
       "notes": "Fix print accel forced to 3000 (respect slicer M204/SET_VELOCITY_LIMIT up to [printer] max_accel) + 1s non-blocking filament runout debounce so sensor bounce never parks/stalls mid-print (panel 0.7.36 / stack 2026.12.06.1). Platform unchanged — omitted from channel (GitHub 100MiB)."
     }
   ],
-  "published_at": "2026-12-05T18:36:51Z",
+  "published_at": "2026-12-12T07:24:57Z",
   "min_panel": "0.7.0",
-  "version": "0.7.37",
-  "notes": "Fix PROBE_HEIGHT wiping saved user Z-offset (preserve save_variables gcode_offsets.z idempotently; stack 2026.12.06.4 / panel 0.7.36). Includes delta_calibrate radius 130 and Coast-PID fixes."
+  "version": "0.7.38",
+  "notes": "Ultrasonic SpreadCycle (toff=3, tbl=1, tpfd=0) at safe 2.0/1.0 A + 32 ustep towers (zero skip at 500 mm/s @ 20000 mm/s^2), fix G28 pwm_reg=1 lockup and NCPSKY_CALIBRATE_TILT post-calibrate homing (stack 2026.12.12.1 / firmware 0.7.38)."
 }
