@@ -32,17 +32,17 @@
       "printer_cfg_merge": true
     },
     {
-      "id": "panel-0.7.38",
+      "id": "panel-0.7.39",
       "kind": "panel",
-      "version": "0.7.38",
-      "url": "packages/panel-0.7.38.zip",
-      "sha256": "f3f4f94da1a802866167220f2f77d1214c8afa0fe93f9810422bc5ff4318effb",
-      "size": 2569175,
+      "version": "0.7.39",
+      "url": "packages/panel-0.7.39.zip",
+      "sha256": "0416ddccb151d4cfd6ee0e9f44a903a4645ef042371058b80b65acb3beecb68b",
+      "size": 2569444,
       "min_free_mb": 80,
       "requires_idle": true,
       "auto": true,
       "restart": "panel",
-      "notes": "CRITICAL SAFETY FIX (0.7.39 / panel 0.7.38 / stack 2026.12.14.1): fix delta_calibrate radius 168->130 & edge preload Y150/X-150->Y125/X-125 inside 150mm bed; fix Klipper SAVE_CONFIG shadowing & 64->32 microstep height*_pos scaling in printer_cfg_merge + boot-time reconcile_live_printer_cfg; fix ncpsky_quiet legacy stealth migration & stack LF normalization; enforce safety_gate.py on build & publish.",
+      "notes": "Fix boot-time Moonraker race in OTA startup housekeeping (background retry for reconcile_live_printer_cfg / baseline restore) — panel 0.7.39 / firmware 0.7.40.",
       "persistent_globs": [
         "settings.json",
         "ota/config.json",
@@ -66,8 +66,8 @@
       "notes": "Fix print accel forced to 3000 (respect slicer M204/SET_VELOCITY_LIMIT up to [printer] max_accel) + 1s non-blocking filament runout debounce so sensor bounce never parks/stalls mid-print (panel 0.7.36 / stack 2026.12.06.1). Platform unchanged — omitted from channel (GitHub 100MiB)."
     }
   ],
-  "published_at": "2026-12-13T18:16:29Z",
+  "published_at": "2026-12-13T18:24:25Z",
   "min_panel": "0.7.0",
-  "version": "0.7.39",
-  "notes": "CRITICAL SAFETY FIX (0.7.39 / panel 0.7.38 / stack 2026.12.14.1): fix delta_calibrate radius 168->130 & edge preload Y150/X-150->Y125/X-125 inside 150mm bed; fix Klipper SAVE_CONFIG shadowing & 64->32 microstep height*_pos scaling in printer_cfg_merge + boot-time reconcile_live_printer_cfg; fix ncpsky_quiet legacy stealth migration & stack LF normalization; enforce safety_gate.py on build & publish."
+  "version": "0.7.40",
+  "notes": "Fix boot-time Moonraker race in OTA startup housekeeping (background retry for reconcile_live_printer_cfg / baseline restore) — panel 0.7.39 / firmware 0.7.40."
 }
