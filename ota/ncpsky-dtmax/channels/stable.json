@@ -2,9 +2,9 @@
   "product": "NCPSKY ▲ DTMax",
   "firmware_target": "FLSun T1 Max",
   "channel": "stable",
-  "published_at": "2026-12-12T07:24:57Z",
+  "published_at": "2026-12-13T18:16:30Z",
   "min_panel": "0.7.0",
-  "notes": "Ultrasonic SpreadCycle (toff=3, tbl=1, tpfd=0) at safe 2.0/1.0 A + 32 ustep towers (zero skip at 500 mm/s @ 20000 mm/s^2), fix G28 pwm_reg=1 lockup and NCPSKY_CALIBRATE_TILT post-calibrate homing (stack 2026.12.12.1 / firmware 0.7.38).",
+  "notes": "CRITICAL SAFETY FIX (0.7.39 / panel 0.7.38 / stack 2026.12.14.1): fix delta_calibrate radius 168->130 & edge preload Y150/X-150->Y125/X-125 inside 150mm bed; fix Klipper SAVE_CONFIG shadowing & 64->32 microstep height*_pos scaling in printer_cfg_merge + boot-time reconcile_live_printer_cfg; fix ncpsky_quiet legacy stealth migration & stack LF normalization; enforce safety_gate.py on build & publish.",
   "packages": [
     {
       "id": "system-sys-2026.11.24.3",
@@ -20,32 +20,32 @@
       "notes": "Fix print accel forced to 3000 (respect slicer M204/SET_VELOCITY_LIMIT up to [printer] max_accel) + 1s non-blocking filament runout debounce so sensor bounce never parks/stalls mid-print (panel 0.7.36 / stack 2026.12.06.1). Platform unchanged — omitted from channel (GitHub 100MiB)."
     },
     {
-      "id": "stack-2026.12.12.1",
+      "id": "stack-2026.12.14.1",
       "kind": "stack",
-      "version": "2026.12.12.1",
-      "url": "packages/stack-2026.12.12.1.zip",
-      "sha256": "549cf0308f38b52b268a4e4e776ab5003cfe37cd83ee1bddeccce957ae50331e",
-      "size": 6067802,
+      "version": "2026.12.14.1",
+      "url": "packages/stack-2026.12.14.1.zip",
+      "sha256": "e0ba99834661de14a371b278ecb47d4bf5d84ed5ed04aeee2f20369350e7d6cc",
+      "size": 6067694,
       "min_free_mb": 400,
       "requires_idle": true,
       "auto": true,
       "restart": "klipper",
-      "notes": "Ultrasonic SpreadCycle (toff=3, tbl=1, tpfd=0) at safe 2.0/1.0 A + 32 ustep towers (zero skip at 500 mm/s @ 20000 mm/s^2), fix G28 pwm_reg=1 lockup and NCPSKY_CALIBRATE_TILT post-calibrate homing (stack 2026.12.12.1 / firmware 0.7.38).",
+      "notes": "CRITICAL SAFETY FIX (0.7.39 / panel 0.7.38 / stack 2026.12.14.1): fix delta_calibrate radius 168->130 & edge preload Y150/X-150->Y125/X-125 inside 150mm bed; fix Klipper SAVE_CONFIG shadowing & 64->32 microstep height*_pos scaling in printer_cfg_merge + boot-time reconcile_live_printer_cfg; fix ncpsky_quiet legacy stealth migration & stack LF normalization; enforce safety_gate.py on build & publish.",
       "printer_cfg_replace": false,
       "printer_cfg_merge": true
     },
     {
-      "id": "panel-0.7.37",
+      "id": "panel-0.7.38",
       "kind": "panel",
-      "version": "0.7.37",
-      "url": "packages/panel-0.7.37.zip",
-      "sha256": "d7a9bd6d668638cb0b708f29fe8bb1cce709f0b819c305bacd908aa0b7d33704",
-      "size": 2381782,
+      "version": "0.7.38",
+      "url": "packages/panel-0.7.38.zip",
+      "sha256": "f3f4f94da1a802866167220f2f77d1214c8afa0fe93f9810422bc5ff4318effb",
+      "size": 2569175,
       "min_free_mb": 80,
       "requires_idle": true,
       "auto": true,
       "restart": "panel",
-      "notes": "Fix VLESS/VMess/Trojan transport (ws/grpc/httpupgrade) in sing-box outbound (panel 0.7.37)",
+      "notes": "CRITICAL SAFETY FIX (0.7.39 / panel 0.7.38 / stack 2026.12.14.1): fix delta_calibrate radius 168->130 & edge preload Y150/X-150->Y125/X-125 inside 150mm bed; fix Klipper SAVE_CONFIG shadowing & 64->32 microstep height*_pos scaling in printer_cfg_merge + boot-time reconcile_live_printer_cfg; fix ncpsky_quiet legacy stealth migration & stack LF normalization; enforce safety_gate.py on build & publish.",
       "persistent_globs": [
         "settings.json",
         "ota/config.json",
@@ -69,5 +69,5 @@
       "notes": "Fix print accel forced to 3000 (respect slicer M204/SET_VELOCITY_LIMIT up to [printer] max_accel) + 1s non-blocking filament runout debounce so sensor bounce never parks/stalls mid-print (panel 0.7.36 / stack 2026.12.06.1). Platform unchanged — omitted from channel (GitHub 100MiB)."
     }
   ],
-  "version": "0.7.38"
+  "version": "0.7.39"
 }
