@@ -2,9 +2,9 @@
   "product": "NCPSKY ▲ DTMax",
   "firmware_target": "FLSun T1 Max",
   "channel": "beta",
-  "published_at": "2026-12-13T18:24:25Z",
+  "published_at": "2026-12-22T17:07:18Z",
   "min_panel": "0.7.0",
-  "notes": "Fix boot-time Moonraker race in OTA startup housekeeping (background retry for reconcile_live_printer_cfg / baseline restore) — panel 0.7.39 / firmware 0.7.40.",
+  "notes": "T1Max full OTA 0.7.42 (panel 0.7.42 / stack 2026.12.23.1 / mainsail v2.12.0-ncpsky.69): per-print adaptive leveling toggle (one-shot override + quick Z probe when skipped), Exclude Object (300mm bed UI), live speed/fan/boxfan/safe Z-offset tuning workbench, stage trail reset & safe Z>=50mm lift after probe error, 3C PID preheat settle tolerance, P0 fixes (PLR gcode crash, save_variables atomic write + .bak boot recovery, ThreadingHTTPServer on :7126), P0 log-bloat & OTA anti-deadlock, QML/Web perf & modular cleanup.",
   "packages": [
     {
       "id": "system-sys-2026.11.24.3",
@@ -20,32 +20,32 @@
       "notes": "Fix print accel forced to 3000 (respect slicer M204/SET_VELOCITY_LIMIT up to [printer] max_accel) + 1s non-blocking filament runout debounce so sensor bounce never parks/stalls mid-print (panel 0.7.36 / stack 2026.12.06.1). Platform unchanged — omitted from channel (GitHub 100MiB)."
     },
     {
-      "id": "stack-2026.12.14.1",
+      "id": "stack-2026.12.23.1",
       "kind": "stack",
-      "version": "2026.12.14.1",
-      "url": "packages/stack-2026.12.14.1.zip",
-      "sha256": "e0ba99834661de14a371b278ecb47d4bf5d84ed5ed04aeee2f20369350e7d6cc",
-      "size": 6067694,
+      "version": "2026.12.23.1",
+      "url": "packages/stack-2026.12.23.1.zip",
+      "sha256": "23f5e97ca3f6f196196017c117dcc64fe19cb86a27231e3b18686d98d77bb02b",
+      "size": 6080877,
       "min_free_mb": 400,
       "requires_idle": true,
       "auto": true,
       "restart": "klipper",
-      "notes": "CRITICAL SAFETY FIX (0.7.39 / panel 0.7.38 / stack 2026.12.14.1): fix delta_calibrate radius 168->130 & edge preload Y150/X-150->Y125/X-125 inside 150mm bed; fix Klipper SAVE_CONFIG shadowing & 64->32 microstep height*_pos scaling in printer_cfg_merge + boot-time reconcile_live_printer_cfg; fix ncpsky_quiet legacy stealth migration & stack LF normalization; enforce safety_gate.py on build & publish.",
+      "notes": "T1Max full OTA 0.7.42 (panel 0.7.42 / stack 2026.12.23.1 / mainsail v2.12.0-ncpsky.69): per-print adaptive leveling toggle (one-shot override + quick Z probe when skipped), Exclude Object (300mm bed UI), live speed/fan/boxfan/safe Z-offset tuning workbench, stage trail reset & safe Z>=50mm lift after probe error, 3C PID preheat settle tolerance, P0 fixes (PLR gcode crash, save_variables atomic write + .bak boot recovery, ThreadingHTTPServer on :7126), P0 log-bloat & OTA anti-deadlock, QML/Web perf & modular cleanup.",
       "printer_cfg_replace": false,
       "printer_cfg_merge": true
     },
     {
-      "id": "panel-0.7.39",
+      "id": "panel-0.7.42",
       "kind": "panel",
-      "version": "0.7.39",
-      "url": "packages/panel-0.7.39.zip",
-      "sha256": "0416ddccb151d4cfd6ee0e9f44a903a4645ef042371058b80b65acb3beecb68b",
-      "size": 2569444,
+      "version": "0.7.42",
+      "url": "packages/panel-0.7.42.zip",
+      "sha256": "a7ddf722acadd11a935baac6d5483abb0a57cf50916b5ae772ff4dee55d6e38c",
+      "size": 2595215,
       "min_free_mb": 80,
       "requires_idle": true,
       "auto": true,
       "restart": "panel",
-      "notes": "Fix boot-time Moonraker race in OTA startup housekeeping (background retry for reconcile_live_printer_cfg / baseline restore) — panel 0.7.39 / firmware 0.7.40.",
+      "notes": "T1Max full OTA 0.7.42 (panel 0.7.42 / stack 2026.12.23.1 / mainsail v2.12.0-ncpsky.69): per-print adaptive leveling toggle (one-shot override + quick Z probe when skipped), Exclude Object (300mm bed UI), live speed/fan/boxfan/safe Z-offset tuning workbench, stage trail reset & safe Z>=50mm lift after probe error, 3C PID preheat settle tolerance, P0 fixes (PLR gcode crash, save_variables atomic write + .bak boot recovery, ThreadingHTTPServer on :7126), P0 log-bloat & OTA anti-deadlock, QML/Web perf & modular cleanup.",
       "persistent_globs": [
         "settings.json",
         "ota/config.json",
@@ -69,5 +69,5 @@
       "notes": "Fix print accel forced to 3000 (respect slicer M204/SET_VELOCITY_LIMIT up to [printer] max_accel) + 1s non-blocking filament runout debounce so sensor bounce never parks/stalls mid-print (panel 0.7.36 / stack 2026.12.06.1). Platform unchanged — omitted from channel (GitHub 100MiB)."
     }
   ],
-  "version": "0.7.40"
+  "version": "0.7.42"
 }
