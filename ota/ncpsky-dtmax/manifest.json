@@ -2,9 +2,9 @@
   "product": "NCPSKY ▲ DTMax",
   "firmware_target": "FLSun T1 Max",
   "channel": "stable",
-  "published_at": "2026-12-22T17:07:18Z",
-  "min_panel": "0.7.0",
-  "notes": "T1Max full OTA 0.7.42 (panel 0.7.42 / stack 2026.12.23.1 / mainsail v2.12.0-ncpsky.69): per-print adaptive leveling toggle (one-shot override + quick Z probe when skipped), Exclude Object (300mm bed UI), live speed/fan/boxfan/safe Z-offset tuning workbench, stage trail reset & safe Z>=50mm lift after probe error, 3C PID preheat settle tolerance, P0 fixes (PLR gcode crash, save_variables atomic write + .bak boot recovery, ThreadingHTTPServer on :7126), P0 log-bloat & OTA anti-deadlock, QML/Web perf & modular cleanup.",
+  "published_at": "2026-12-28T15:00:45Z",
+  "min_panel": "0.5.0",
+  "notes": "T1Max OTA 0.7.43 (panel 0.7.43 / stack 2026.12.28.1): fix Input Shaper resonance calibration — switch [resonance_tester] to pure-pulse excitation (sweeping_period=0, accel_per_hz=40) eliminating 87 Hz Delta effector Z-bounce & 128 Hz false peaks (restores clean symmetric MZV ~40/42 Hz @ 0.0% vibrs, recommended accel 4600 mm/s^2); add [adxl345] axes_map=x,z,-y for vertically mounted sensor; lower software-SPI rate 3200->1600 Hz cutting MCU load from 192% to 96% with zero invalid bytes; fix 32-bit MCU clock wrap in ncpsky_shaper_mcu.py, per-axis accel tracking in ncpsky_print_limits.py, and CalibratePage UI copy.",
   "packages": [
     {
       "id": "system-sys-2026.11.24.3",
@@ -20,32 +20,32 @@
       "notes": "Fix print accel forced to 3000 (respect slicer M204/SET_VELOCITY_LIMIT up to [printer] max_accel) + 1s non-blocking filament runout debounce so sensor bounce never parks/stalls mid-print (panel 0.7.36 / stack 2026.12.06.1). Platform unchanged — omitted from channel (GitHub 100MiB)."
     },
     {
-      "id": "stack-2026.12.23.1",
+      "id": "stack-2026.12.28.1",
       "kind": "stack",
-      "version": "2026.12.23.1",
-      "url": "packages/stack-2026.12.23.1.zip",
-      "sha256": "23f5e97ca3f6f196196017c117dcc64fe19cb86a27231e3b18686d98d77bb02b",
-      "size": 6080877,
+      "version": "2026.12.28.1",
+      "url": "packages/stack-2026.12.28.1.zip",
+      "sha256": "4e50451c15e1ff7b6a4df294a829e9d7e92ecc290b6aadba4f825b1873235d56",
+      "size": 6081192,
       "min_free_mb": 400,
       "requires_idle": true,
       "auto": true,
       "restart": "klipper",
-      "notes": "T1Max full OTA 0.7.42 (panel 0.7.42 / stack 2026.12.23.1 / mainsail v2.12.0-ncpsky.69): per-print adaptive leveling toggle (one-shot override + quick Z probe when skipped), Exclude Object (300mm bed UI), live speed/fan/boxfan/safe Z-offset tuning workbench, stage trail reset & safe Z>=50mm lift after probe error, 3C PID preheat settle tolerance, P0 fixes (PLR gcode crash, save_variables atomic write + .bak boot recovery, ThreadingHTTPServer on :7126), P0 log-bloat & OTA anti-deadlock, QML/Web perf & modular cleanup.",
+      "notes": "T1Max OTA 0.7.43 (panel 0.7.43 / stack 2026.12.28.1): fix Input Shaper resonance calibration — switch [resonance_tester] to pure-pulse excitation (sweeping_period=0, accel_per_hz=40) eliminating 87 Hz Delta effector Z-bounce & 128 Hz false peaks (restores clean symmetric MZV ~40/42 Hz @ 0.0% vibrs, recommended accel 4600 mm/s^2); add [adxl345] axes_map=x,z,-y for vertically mounted sensor; lower software-SPI rate 3200->1600 Hz cutting MCU load from 192% to 96% with zero invalid bytes; fix 32-bit MCU clock wrap in ncpsky_shaper_mcu.py, per-axis accel tracking in ncpsky_print_limits.py, and CalibratePage UI copy.",
       "printer_cfg_replace": false,
       "printer_cfg_merge": true
     },
     {
-      "id": "panel-0.7.42",
+      "id": "panel-0.7.43",
       "kind": "panel",
-      "version": "0.7.42",
-      "url": "packages/panel-0.7.42.zip",
-      "sha256": "a7ddf722acadd11a935baac6d5483abb0a57cf50916b5ae772ff4dee55d6e38c",
-      "size": 2595215,
+      "version": "0.7.43",
+      "url": "packages/panel-0.7.43.zip",
+      "sha256": "eaf95fab18878bcc90984c3bed884fca4e7d4de05f696a770b35add572a7fa25",
+      "size": 2595530,
       "min_free_mb": 80,
       "requires_idle": true,
       "auto": true,
       "restart": "panel",
-      "notes": "T1Max full OTA 0.7.42 (panel 0.7.42 / stack 2026.12.23.1 / mainsail v2.12.0-ncpsky.69): per-print adaptive leveling toggle (one-shot override + quick Z probe when skipped), Exclude Object (300mm bed UI), live speed/fan/boxfan/safe Z-offset tuning workbench, stage trail reset & safe Z>=50mm lift after probe error, 3C PID preheat settle tolerance, P0 fixes (PLR gcode crash, save_variables atomic write + .bak boot recovery, ThreadingHTTPServer on :7126), P0 log-bloat & OTA anti-deadlock, QML/Web perf & modular cleanup.",
+      "notes": "T1Max OTA 0.7.43 (panel 0.7.43 / stack 2026.12.28.1): fix Input Shaper resonance calibration — switch [resonance_tester] to pure-pulse excitation (sweeping_period=0, accel_per_hz=40) eliminating 87 Hz Delta effector Z-bounce & 128 Hz false peaks (restores clean symmetric MZV ~40/42 Hz @ 0.0% vibrs, recommended accel 4600 mm/s^2); add [adxl345] axes_map=x,z,-y for vertically mounted sensor; lower software-SPI rate 3200->1600 Hz cutting MCU load from 192% to 96% with zero invalid bytes; fix 32-bit MCU clock wrap in ncpsky_shaper_mcu.py, per-axis accel tracking in ncpsky_print_limits.py, and CalibratePage UI copy.",
       "persistent_globs": [
         "settings.json",
         "ota/config.json",
@@ -69,5 +69,5 @@
       "notes": "Fix print accel forced to 3000 (respect slicer M204/SET_VELOCITY_LIMIT up to [printer] max_accel) + 1s non-blocking filament runout debounce so sensor bounce never parks/stalls mid-print (panel 0.7.36 / stack 2026.12.06.1). Platform unchanged — omitted from channel (GitHub 100MiB)."
     }
   ],
-  "version": "0.7.42"
+  "version": "0.7.43"
 }
