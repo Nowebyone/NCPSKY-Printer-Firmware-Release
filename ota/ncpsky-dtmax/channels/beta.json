@@ -2,9 +2,9 @@
   "product": "NCPSKY ▲ DTMax",
   "firmware_target": "FLSun T1 Max",
   "channel": "beta",
-  "published_at": "2026-12-28T15:00:45Z",
+  "published_at": "2026-12-29T16:09:47Z",
   "min_panel": "0.5.0",
-  "notes": "T1Max OTA 0.7.43 (panel 0.7.43 / stack 2026.12.28.1): fix Input Shaper resonance calibration — switch [resonance_tester] to pure-pulse excitation (sweeping_period=0, accel_per_hz=40) eliminating 87 Hz Delta effector Z-bounce & 128 Hz false peaks (restores clean symmetric MZV ~40/42 Hz @ 0.0% vibrs, recommended accel 4600 mm/s^2); add [adxl345] axes_map=x,z,-y for vertically mounted sensor; lower software-SPI rate 3200->1600 Hz cutting MCU load from 192% to 96% with zero invalid bytes; fix 32-bit MCU clock wrap in ncpsky_shaper_mcu.py, per-axis accel tracking in ncpsky_print_limits.py, and CalibratePage UI copy.",
+  "notes": "v0.7.44 更新说明（面板 0.7.44 / 软件栈 2026.12.29.1 / 网页端 v2.12.0-ncpsky.70）\n\n【重点修复：彻底解决固件更新卡住、无法更新问题】\n1. 新增内置国内高速镜像自动兜底（gh-proxy.com / ghfast.top）：免配代理也能正常检查与高速下载；即使原代理节点失效，也会自动秒切镜像，不再长时间卡死在 8%。\n2. 下载改为 64 KB 流式分块传输：实时显示已下载大小与实时网速，并加入低速停滞自动切换源机制；下载阶段支持随时点击「取消更新」。\n3. 触摸屏与网页端防卡死加固：\n   - 修复网页端（Mainsail）已是最新版仍误弹「发现新版本」的 bug，并补齐网页端实时升级进度条、状态轮询与取消按钮；\n   - 修复触摸屏启动更新瞬间的状态竞态，且当后台服务异常失联时自动退出遮罩防死屏。\n4. 修复底层系统级更新隐患：\n   - 彻底消除原厂 /etc/profile.d/bash_completion.sh 末尾异常 bash 导致的登录 Shell 挂死，以及 /etc/hosts 缺主机名导致的 sudo 延迟，升级重启后自动修复系统环境；\n   - 系统依赖已满足时自动跳过 Debian 10 失效 apt 源，不再因 404 源卡顿。\n\n【包含 v0.7.43 共振补偿（Input Shaper）精度修复】\n5. 共振测试改为纯脉冲激振（sweeping_period=0, accel_per_hz=40），消除 T1 Max 三角洲效应器 87 Hz 垂向弹跳假峰与 128 Hz 假峰，恢复对称 ~40 Hz MZV 拟合与 4600 mm/s² 推荐加速度。\n6. 补齐竖装加速度计轴映射（axes_map=x,z,-y），软件 SPI 采样率优化至 1600 Hz，大幅降低 MCU 负载并消除无效字节；同步修复 32 位 MCU 时钟回绕与单轴重测状态锁死问题。",
   "packages": [
     {
       "id": "system-sys-2026.11.24.3",
@@ -20,32 +20,32 @@
       "notes": "Fix print accel forced to 3000 (respect slicer M204/SET_VELOCITY_LIMIT up to [printer] max_accel) + 1s non-blocking filament runout debounce so sensor bounce never parks/stalls mid-print (panel 0.7.36 / stack 2026.12.06.1). Platform unchanged — omitted from channel (GitHub 100MiB)."
     },
     {
-      "id": "stack-2026.12.28.1",
+      "id": "stack-2026.12.29.1",
       "kind": "stack",
-      "version": "2026.12.28.1",
-      "url": "packages/stack-2026.12.28.1.zip",
-      "sha256": "4e50451c15e1ff7b6a4df294a829e9d7e92ecc290b6aadba4f825b1873235d56",
-      "size": 6081192,
+      "version": "2026.12.29.1",
+      "url": "packages/stack-2026.12.29.1.zip",
+      "sha256": "b219bfc3857426e59cc1475d7d02823086463417aa5b22903a1b82194b72296f",
+      "size": 6081981,
       "min_free_mb": 400,
       "requires_idle": true,
       "auto": true,
       "restart": "klipper",
-      "notes": "T1Max OTA 0.7.43 (panel 0.7.43 / stack 2026.12.28.1): fix Input Shaper resonance calibration — switch [resonance_tester] to pure-pulse excitation (sweeping_period=0, accel_per_hz=40) eliminating 87 Hz Delta effector Z-bounce & 128 Hz false peaks (restores clean symmetric MZV ~40/42 Hz @ 0.0% vibrs, recommended accel 4600 mm/s^2); add [adxl345] axes_map=x,z,-y for vertically mounted sensor; lower software-SPI rate 3200->1600 Hz cutting MCU load from 192% to 96% with zero invalid bytes; fix 32-bit MCU clock wrap in ncpsky_shaper_mcu.py, per-axis accel tracking in ncpsky_print_limits.py, and CalibratePage UI copy.",
+      "notes": "v0.7.44 更新说明（面板 0.7.44 / 软件栈 2026.12.29.1 / 网页端 v2.12.0-ncpsky.70）\n\n【重点修复：彻底解决固件更新卡住、无法更新问题】\n1. 新增内置国内高速镜像自动兜底（gh-proxy.com / ghfast.top）：免配代理也能正常检查与高速下载；即使原代理节点失效，也会自动秒切镜像，不再长时间卡死在 8%。\n2. 下载改为 64 KB 流式分块传输：实时显示已下载大小与实时网速，并加入低速停滞自动切换源机制；下载阶段支持随时点击「取消更新」。\n3. 触摸屏与网页端防卡死加固：\n   - 修复网页端（Mainsail）已是最新版仍误弹「发现新版本」的 bug，并补齐网页端实时升级进度条、状态轮询与取消按钮；\n   - 修复触摸屏启动更新瞬间的状态竞态，且当后台服务异常失联时自动退出遮罩防死屏。\n4. 修复底层系统级更新隐患：\n   - 彻底消除原厂 /etc/profile.d/bash_completion.sh 末尾异常 bash 导致的登录 Shell 挂死，以及 /etc/hosts 缺主机名导致的 sudo 延迟，升级重启后自动修复系统环境；\n   - 系统依赖已满足时自动跳过 Debian 10 失效 apt 源，不再因 404 源卡顿。\n\n【包含 v0.7.43 共振补偿（Input Shaper）精度修复】\n5. 共振测试改为纯脉冲激振（sweeping_period=0, accel_per_hz=40），消除 T1 Max 三角洲效应器 87 Hz 垂向弹跳假峰与 128 Hz 假峰，恢复对称 ~40 Hz MZV 拟合与 4600 mm/s² 推荐加速度。\n6. 补齐竖装加速度计轴映射（axes_map=x,z,-y），软件 SPI 采样率优化至 1600 Hz，大幅降低 MCU 负载并消除无效字节；同步修复 32 位 MCU 时钟回绕与单轴重测状态锁死问题。",
       "printer_cfg_replace": false,
       "printer_cfg_merge": true
     },
     {
-      "id": "panel-0.7.43",
+      "id": "panel-0.7.44",
       "kind": "panel",
-      "version": "0.7.43",
-      "url": "packages/panel-0.7.43.zip",
-      "sha256": "eaf95fab18878bcc90984c3bed884fca4e7d4de05f696a770b35add572a7fa25",
-      "size": 2595530,
+      "version": "0.7.44",
+      "url": "packages/panel-0.7.44.zip",
+      "sha256": "485a422330498000a2ef0a46a6e8880b39344e2af5913736a41ddd494b288b68",
+      "size": 5044905,
       "min_free_mb": 80,
       "requires_idle": true,
       "auto": true,
       "restart": "panel",
-      "notes": "T1Max OTA 0.7.43 (panel 0.7.43 / stack 2026.12.28.1): fix Input Shaper resonance calibration — switch [resonance_tester] to pure-pulse excitation (sweeping_period=0, accel_per_hz=40) eliminating 87 Hz Delta effector Z-bounce & 128 Hz false peaks (restores clean symmetric MZV ~40/42 Hz @ 0.0% vibrs, recommended accel 4600 mm/s^2); add [adxl345] axes_map=x,z,-y for vertically mounted sensor; lower software-SPI rate 3200->1600 Hz cutting MCU load from 192% to 96% with zero invalid bytes; fix 32-bit MCU clock wrap in ncpsky_shaper_mcu.py, per-axis accel tracking in ncpsky_print_limits.py, and CalibratePage UI copy.",
+      "notes": "v0.7.44 更新说明（面板 0.7.44 / 软件栈 2026.12.29.1 / 网页端 v2.12.0-ncpsky.70）\n\n【重点修复：彻底解决固件更新卡住、无法更新问题】\n1. 新增内置国内高速镜像自动兜底（gh-proxy.com / ghfast.top）：免配代理也能正常检查与高速下载；即使原代理节点失效，也会自动秒切镜像，不再长时间卡死在 8%。\n2. 下载改为 64 KB 流式分块传输：实时显示已下载大小与实时网速，并加入低速停滞自动切换源机制；下载阶段支持随时点击「取消更新」。\n3. 触摸屏与网页端防卡死加固：\n   - 修复网页端（Mainsail）已是最新版仍误弹「发现新版本」的 bug，并补齐网页端实时升级进度条、状态轮询与取消按钮；\n   - 修复触摸屏启动更新瞬间的状态竞态，且当后台服务异常失联时自动退出遮罩防死屏。\n4. 修复底层系统级更新隐患：\n   - 彻底消除原厂 /etc/profile.d/bash_completion.sh 末尾异常 bash 导致的登录 Shell 挂死，以及 /etc/hosts 缺主机名导致的 sudo 延迟，升级重启后自动修复系统环境；\n   - 系统依赖已满足时自动跳过 Debian 10 失效 apt 源，不再因 404 源卡顿。\n\n【包含 v0.7.43 共振补偿（Input Shaper）精度修复】\n5. 共振测试改为纯脉冲激振（sweeping_period=0, accel_per_hz=40），消除 T1 Max 三角洲效应器 87 Hz 垂向弹跳假峰与 128 Hz 假峰，恢复对称 ~40 Hz MZV 拟合与 4600 mm/s² 推荐加速度。\n6. 补齐竖装加速度计轴映射（axes_map=x,z,-y），软件 SPI 采样率优化至 1600 Hz，大幅降低 MCU 负载并消除无效字节；同步修复 32 位 MCU 时钟回绕与单轴重测状态锁死问题。",
       "persistent_globs": [
         "settings.json",
         "ota/config.json",
@@ -69,5 +69,5 @@
       "notes": "Fix print accel forced to 3000 (respect slicer M204/SET_VELOCITY_LIMIT up to [printer] max_accel) + 1s non-blocking filament runout debounce so sensor bounce never parks/stalls mid-print (panel 0.7.36 / stack 2026.12.06.1). Platform unchanged — omitted from channel (GitHub 100MiB)."
     }
   ],
-  "version": "0.7.43"
+  "version": "0.7.44"
 }
