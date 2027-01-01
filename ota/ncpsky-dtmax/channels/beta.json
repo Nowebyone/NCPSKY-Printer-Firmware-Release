@@ -2,9 +2,9 @@
   "product": "NCPSKY ▲ DTMax",
   "firmware_target": "FLSun T1 Max",
   "channel": "beta",
-  "published_at": "2027-01-01T07:41:14Z",
+  "published_at": "2027-01-01T15:08:19Z",
   "min_panel": "0.5.0",
-  "notes": "v0.7.48 更新说明（面板 0.7.48 / 软件栈 2027.01.01.2 / 网页端 v2.12.0-ncpsky.73）\n\n【核心升级：跨多版本更新汇总展示与 OTA 仓库演进治理】\n1. 新增「跨多版本更新日志自动合并展示」：\n   - 历史版本设备（如 v0.7.36 / v0.7.42 等）跨越多个版本升级时，检查更新自动聚合本地版本至目标版本之间所有中途版本的更新说明，按从新到旧分节呈现，不再遗漏中间版本的重点新功能与安全修复；\n   - 触控屏与网页端（Mainsail）更新弹窗同步升级：支持显示「跨 N 个版本」徽标，网页端采用按版本分组卡片展示，触控屏新增右侧滚动指示条，长日志阅读更顺畅；\n   - 若设备版本早于通道内嵌的近期 20 个版本，自动按需拉取全量 changelog.json 补全，离线或超时自动安全回退。\n2. 跨版本基线识别优化：自动取本地 firmware 与 panel 版本中较新者作为对比基线，避免老版本 FIRMWARE_VERSION 滞后导致重复展示已安装版本的更新条目。\n3. 发布仓库结构化治理：公开 OTA 仓正式归档全量 changelog.json 与可读总日志 RELEASE_NOTES.md（已回填 v0.7.36–v0.7.48 全部历史版本），并清理长期未引用的孤儿历史包（保留活跃通道与最近 3 个回滚安全窗口版本），大幅瘦身并提升仓库访问效率。\n4. 完整包含 v0.7.47 全部修复：预置 ARMv7 glibc<=2.28 校验通过的 phase_sk 动态库（无 gcc 客户机零报错）及 ncpsky_env_heal 自适应环境巡检修复引擎。",
+  "notes": "v0.7.49 紧急修复版（面板 0.7.49 / 软件栈 2027.01.01.3 / 网页端 v2.12.0-ncpsky.73）\n\n【核心修复：彻底修复床网调平 / 几何校准后报 Internal error in stepcompress 停机】\n1. 修复三角洲实时几何生效（apply_live）与快速 Jacobi-LM 求解器的步进队列竞态：\n   - 替换三塔运动学实例前强制等待运动静止（wait_moves）、刷完步进生成（flush_step_generation）并清空 trapq 残留队列（wipe_trapq），彻底消除最后一次探针抬升仍在队列中即切换步进求解器引发的 stepcompress 脉冲序列异常与 Klipper 停机；\n   - 替换几何后自动保留并重挂输入整形（Input Shaper）包装层、同步步进扫描窗口，并在空队列上精确对齐 commanded_pos 与 last_flush_time，确保主动谐波抑振（phase_correction）全程无缝衔接且不丢步。\n2. 校准收尾稳态加固：在床面校正（NCPSKY_CALIBRATE_TILT）与床面测量（NCPSKY_CALIBRATE_MESH）回中抬升（G1 X0 Y0 Z50）后补齐 M400 静止等待，避免移动未结束即切换 TMC 驱动参数。\n3. 升级建议：建议所有 v0.7.46–v0.7.48 设备立即升级；升级完成后无需重做 PID/共振/降噪校准，直接可正常使用一键自动调平与打印前自适应床网。",
   "packages": [
     {
       "id": "system-sys-2026.11.24.3",
@@ -20,32 +20,32 @@
       "notes": "Fix print accel forced to 3000 (respect slicer M204/SET_VELOCITY_LIMIT up to [printer] max_accel) + 1s non-blocking filament runout debounce so sensor bounce never parks/stalls mid-print (panel 0.7.36 / stack 2026.12.06.1). Platform unchanged — omitted from channel (GitHub 100MiB)."
     },
     {
-      "id": "stack-2027.01.01.2",
+      "id": "stack-2027.01.01.3",
       "kind": "stack",
-      "version": "2027.01.01.2",
-      "url": "packages/stack-2027.01.01.2.zip",
-      "sha256": "a55efd147eaa1c34263be138d8a9f50bce530bacc445f842317c51f13de356f4",
-      "size": 6801433,
+      "version": "2027.01.01.3",
+      "url": "packages/stack-2027.01.01.3.zip",
+      "sha256": "16f38f79e60421b3f5ff7815f02f7b883e0bc5abac4f1130716e230f782a5eb0",
+      "size": 6802066,
       "min_free_mb": 400,
       "requires_idle": true,
       "auto": true,
       "restart": "klipper",
-      "notes": "v0.7.48 更新说明（面板 0.7.48 / 软件栈 2027.01.01.2 / 网页端 v2.12.0-ncpsky.73）\n\n【核心升级：跨多版本更新汇总展示与 OTA 仓库演进治理】\n1. 新增「跨多版本更新日志自动合并展示」：\n   - 历史版本设备（如 v0.7.36 / v0.7.42 等）跨越多个版本升级时，检查更新自动聚合本地版本至目标版本之间所有中途版本的更新说明，按从新到旧分节呈现，不再遗漏中间版本的重点新功能与安全修复；\n   - 触控屏与网页端（Mainsail）更新弹窗同步升级：支持显示「跨 N 个版本」徽标，网页端采用按版本分组卡片展示，触控屏新增右侧滚动指示条，长日志阅读更顺畅；\n   - 若设备版本早于通道内嵌的近期 20 个版本，自动按需拉取全量 changelog.json 补全，离线或超时自动安全回退。\n2. 跨版本基线识别优化：自动取本地 firmware 与 panel 版本中较新者作为对比基线，避免老版本 FIRMWARE_VERSION 滞后导致重复展示已安装版本的更新条目。\n3. 发布仓库结构化治理：公开 OTA 仓正式归档全量 changelog.json 与可读总日志 RELEASE_NOTES.md（已回填 v0.7.36–v0.7.48 全部历史版本），并清理长期未引用的孤儿历史包（保留活跃通道与最近 3 个回滚安全窗口版本），大幅瘦身并提升仓库访问效率。\n4. 完整包含 v0.7.47 全部修复：预置 ARMv7 glibc<=2.28 校验通过的 phase_sk 动态库（无 gcc 客户机零报错）及 ncpsky_env_heal 自适应环境巡检修复引擎。",
+      "notes": "v0.7.49 紧急修复版（面板 0.7.49 / 软件栈 2027.01.01.3 / 网页端 v2.12.0-ncpsky.73）\n\n【核心修复：彻底修复床网调平 / 几何校准后报 Internal error in stepcompress 停机】\n1. 修复三角洲实时几何生效（apply_live）与快速 Jacobi-LM 求解器的步进队列竞态：\n   - 替换三塔运动学实例前强制等待运动静止（wait_moves）、刷完步进生成（flush_step_generation）并清空 trapq 残留队列（wipe_trapq），彻底消除最后一次探针抬升仍在队列中即切换步进求解器引发的 stepcompress 脉冲序列异常与 Klipper 停机；\n   - 替换几何后自动保留并重挂输入整形（Input Shaper）包装层、同步步进扫描窗口，并在空队列上精确对齐 commanded_pos 与 last_flush_time，确保主动谐波抑振（phase_correction）全程无缝衔接且不丢步。\n2. 校准收尾稳态加固：在床面校正（NCPSKY_CALIBRATE_TILT）与床面测量（NCPSKY_CALIBRATE_MESH）回中抬升（G1 X0 Y0 Z50）后补齐 M400 静止等待，避免移动未结束即切换 TMC 驱动参数。\n3. 升级建议：建议所有 v0.7.46–v0.7.48 设备立即升级；升级完成后无需重做 PID/共振/降噪校准，直接可正常使用一键自动调平与打印前自适应床网。",
       "printer_cfg_replace": false,
       "printer_cfg_merge": true
     },
     {
-      "id": "panel-0.7.48",
+      "id": "panel-0.7.49",
       "kind": "panel",
-      "version": "0.7.48",
-      "url": "packages/panel-0.7.48.zip",
-      "sha256": "d97b276426c4f65d712400d83be41b58931f9df9af4715bc848b9b822fd2aa53",
-      "size": 5479305,
+      "version": "0.7.49",
+      "url": "packages/panel-0.7.49.zip",
+      "sha256": "e04849c9315c61f232164c8578d9039f3ded912e500445de6a18e0a0244c3a2a",
+      "size": 5481263,
       "min_free_mb": 80,
       "requires_idle": true,
       "auto": true,
       "restart": "panel",
-      "notes": "v0.7.48 更新说明（面板 0.7.48 / 软件栈 2027.01.01.2 / 网页端 v2.12.0-ncpsky.73）\n\n【核心升级：跨多版本更新汇总展示与 OTA 仓库演进治理】\n1. 新增「跨多版本更新日志自动合并展示」：\n   - 历史版本设备（如 v0.7.36 / v0.7.42 等）跨越多个版本升级时，检查更新自动聚合本地版本至目标版本之间所有中途版本的更新说明，按从新到旧分节呈现，不再遗漏中间版本的重点新功能与安全修复；\n   - 触控屏与网页端（Mainsail）更新弹窗同步升级：支持显示「跨 N 个版本」徽标，网页端采用按版本分组卡片展示，触控屏新增右侧滚动指示条，长日志阅读更顺畅；\n   - 若设备版本早于通道内嵌的近期 20 个版本，自动按需拉取全量 changelog.json 补全，离线或超时自动安全回退。\n2. 跨版本基线识别优化：自动取本地 firmware 与 panel 版本中较新者作为对比基线，避免老版本 FIRMWARE_VERSION 滞后导致重复展示已安装版本的更新条目。\n3. 发布仓库结构化治理：公开 OTA 仓正式归档全量 changelog.json 与可读总日志 RELEASE_NOTES.md（已回填 v0.7.36–v0.7.48 全部历史版本），并清理长期未引用的孤儿历史包（保留活跃通道与最近 3 个回滚安全窗口版本），大幅瘦身并提升仓库访问效率。\n4. 完整包含 v0.7.47 全部修复：预置 ARMv7 glibc<=2.28 校验通过的 phase_sk 动态库（无 gcc 客户机零报错）及 ncpsky_env_heal 自适应环境巡检修复引擎。",
+      "notes": "v0.7.49 紧急修复版（面板 0.7.49 / 软件栈 2027.01.01.3 / 网页端 v2.12.0-ncpsky.73）\n\n【核心修复：彻底修复床网调平 / 几何校准后报 Internal error in stepcompress 停机】\n1. 修复三角洲实时几何生效（apply_live）与快速 Jacobi-LM 求解器的步进队列竞态：\n   - 替换三塔运动学实例前强制等待运动静止（wait_moves）、刷完步进生成（flush_step_generation）并清空 trapq 残留队列（wipe_trapq），彻底消除最后一次探针抬升仍在队列中即切换步进求解器引发的 stepcompress 脉冲序列异常与 Klipper 停机；\n   - 替换几何后自动保留并重挂输入整形（Input Shaper）包装层、同步步进扫描窗口，并在空队列上精确对齐 commanded_pos 与 last_flush_time，确保主动谐波抑振（phase_correction）全程无缝衔接且不丢步。\n2. 校准收尾稳态加固：在床面校正（NCPSKY_CALIBRATE_TILT）与床面测量（NCPSKY_CALIBRATE_MESH）回中抬升（G1 X0 Y0 Z50）后补齐 M400 静止等待，避免移动未结束即切换 TMC 驱动参数。\n3. 升级建议：建议所有 v0.7.46–v0.7.48 设备立即升级；升级完成后无需重做 PID/共振/降噪校准，直接可正常使用一键自动调平与打印前自适应床网。",
       "persistent_globs": [
         "settings.json",
         "ota/config.json",
@@ -69,13 +69,25 @@
       "notes": "Fix print accel forced to 3000 (respect slicer M204/SET_VELOCITY_LIMIT up to [printer] max_accel) + 1s non-blocking filament runout debounce so sensor bounce never parks/stalls mid-print (panel 0.7.36 / stack 2026.12.06.1). Platform unchanged — omitted from channel (GitHub 100MiB)."
     }
   ],
-  "version": "0.7.48",
+  "version": "0.7.49",
   "changelog_url": "changelog.json",
   "releases": [
     {
+      "version": "0.7.49",
+      "published_at": "2027-01-01T15:08:19Z",
+      "channel": "beta",
+      "components": {
+        "system": "sys-2026.11.24.3",
+        "stack": "2027.01.01.3",
+        "panel": "0.7.49",
+        "mcu": "mcu-20261128r"
+      },
+      "notes": "v0.7.49 紧急修复版（面板 0.7.49 / 软件栈 2027.01.01.3 / 网页端 v2.12.0-ncpsky.73）\n\n【核心修复：彻底修复床网调平 / 几何校准后报 Internal error in stepcompress 停机】\n1. 修复三角洲实时几何生效（apply_live）与快速 Jacobi-LM 求解器的步进队列竞态：\n   - 替换三塔运动学实例前强制等待运动静止（wait_moves）、刷完步进生成（flush_step_generation）并清空 trapq 残留队列（wipe_trapq），彻底消除最后一次探针抬升仍在队列中即切换步进求解器引发的 stepcompress 脉冲序列异常与 Klipper 停机；\n   - 替换几何后自动保留并重挂输入整形（Input Shaper）包装层、同步步进扫描窗口，并在空队列上精确对齐 commanded_pos 与 last_flush_time，确保主动谐波抑振（phase_correction）全程无缝衔接且不丢步。\n2. 校准收尾稳态加固：在床面校正（NCPSKY_CALIBRATE_TILT）与床面测量（NCPSKY_CALIBRATE_MESH）回中抬升（G1 X0 Y0 Z50）后补齐 M400 静止等待，避免移动未结束即切换 TMC 驱动参数。\n3. 升级建议：建议所有 v0.7.46–v0.7.48 设备立即升级；升级完成后无需重做 PID/共振/降噪校准，直接可正常使用一键自动调平与打印前自适应床网。"
+    },
+    {
       "version": "0.7.48",
       "published_at": "2027-01-01T07:41:14Z",
-      "channel": "beta",
+      "channel": "stable",
       "components": {
         "system": "sys-2026.11.24.3",
         "stack": "2027.01.01.2",

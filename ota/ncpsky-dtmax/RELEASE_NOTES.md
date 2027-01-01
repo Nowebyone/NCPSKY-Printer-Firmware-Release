@@ -2,6 +2,21 @@
 
 > 目标机型：`FLSun T1 Max` · 本文件由 `publish.py` 自动维护，按版本号从新到旧排列。
 
+## v0.7.49 (2027-01-01)
+
+- 组件：panel `0.7.49` / stack `2027.01.01.3` / mcu `mcu-20261128r` / system `sys-2026.11.24.3`
+
+v0.7.49 紧急修复版（面板 0.7.49 / 软件栈 2027.01.01.3 / 网页端 v2.12.0-ncpsky.73）
+
+【核心修复：彻底修复床网调平 / 几何校准后报 Internal error in stepcompress 停机】
+1. 修复三角洲实时几何生效（apply_live）与快速 Jacobi-LM 求解器的步进队列竞态：
+   - 替换三塔运动学实例前强制等待运动静止（wait_moves）、刷完步进生成（flush_step_generation）并清空 trapq 残留队列（wipe_trapq），彻底消除最后一次探针抬升仍在队列中即切换步进求解器引发的 stepcompress 脉冲序列异常与 Klipper 停机；
+   - 替换几何后自动保留并重挂输入整形（Input Shaper）包装层、同步步进扫描窗口，并在空队列上精确对齐 commanded_pos 与 last_flush_time，确保主动谐波抑振（phase_correction）全程无缝衔接且不丢步。
+2. 校准收尾稳态加固：在床面校正（NCPSKY_CALIBRATE_TILT）与床面测量（NCPSKY_CALIBRATE_MESH）回中抬升（G1 X0 Y0 Z50）后补齐 M400 静止等待，避免移动未结束即切换 TMC 驱动参数。
+3. 升级建议：建议所有 v0.7.46–v0.7.48 设备立即升级；升级完成后无需重做 PID/共振/降噪校准，直接可正常使用一键自动调平与打印前自适应床网。
+
+---
+
 ## v0.7.48 (2027-01-01)
 
 - 组件：panel `0.7.48` / stack `2027.01.01.2` / mcu `mcu-20261128r` / system `sys-2026.11.24.3`
